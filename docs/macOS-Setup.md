@@ -40,7 +40,7 @@ If you moved the entire extracted repository instead, use cd ~/Documents/CanvasS
 
 Enter your Canvas HTTPS origin and the existing local cloud root. Follow the prompt to create a generic password in Keychain Access named CanvasSync with your numeric user ID as the account. Never put the token in a shell command or chat. Keychain may prompt for access; unattended access depends on your Keychain configuration.
 
-After verifying downloaded files, run:
+After verifying downloaded files, optionally install automatic synchronization. Skip this command if you prefer manual sync:
 
     python3 install_schedule.py
 
@@ -62,3 +62,23 @@ To check whether a credential is empty without revealing it:
 A result of 1 indicates an empty value plus newline. Never share tokens or screenshots showing them. A 401 means authentication failed; a 403 means access was forbidden. Endpoint-specific errors during synchronization need not stop other downloads.
 
 The first Widener macOS trial authenticated successfully and reported 630 local files across six courses after clipboard-based credential recovery. The initial run completed; complete course coverage, cloud upload and scheduled execution were not yet verified. The integrated recovery flow is newly implemented and not yet live-tested.
+
+## Optional automatic sync and token expiration
+
+Automatic synchronization is entirely optional. You can skip the scheduler installation and run a manual sync whenever you want. Previously downloaded files remain available in OneDrive even when the computer is off or the token expires. New downloads require a valid token and a running computer; cloud uploads require OneDrive connectivity.
+
+ERAU tokens may expire after 30 days; other universities may have different limits. Check the actual expiration date in Canvas and renew before it expires if possible. An expired token can cause HTTP 401 errors. Open Canvas → Account → Settings → Approved Integrations, generate a replacement token with an allowed expiration, and follow the renewal steps below. Do not share the token. No reinstallation or deletion of downloaded files is needed.
+
+### macOS renewal and manual sync
+
+Open Terminal in your installed script folder (for example ~/Documents/CanvasSync or ~/Documents/CanvasSync-main/macos). Update the existing CanvasSync generic password in the login Keychain (account is your numeric user ID from id -u) with the new token, then run:
+
+    python3 canvas_sync.py --setup
+
+Enter the same Canvas origin and OneDrive root. If the old credential is rejected or empty, use the updated setup's clipboard recovery option c, following its prompts. For ordinary manual sync, run:
+
+    python3 canvas_sync.py
+
+If automatic sync was already installed, you do not need to reinstall it. Avoid running setup during an active sync.
+
+After confirming the replacement token works, revoke the old token if it is still active. Consider setting a personal reminder a few days before expiration; CanvasSync does not automatically renew tokens.
