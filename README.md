@@ -2,7 +2,9 @@
 
 Local, read-only Canvas LMS course-material synchronization for Windows. Windows and macOS preview implementations, with configurable Canvas HTTPS origins. ERAU is the Windows default.
 
-Canvas → PowerShell → OneDrive → optional ChatGPT SharePoint connection.
+Canvas → PowerShell or Python → OneDrive → optional AI assistant connection.
+
+CanvasSync is AI-platform-independent: no AI account is required to synchronize files.
 
 ## Start here: installation guides
 
@@ -79,6 +81,37 @@ CanvasSync downloads files to OneDrive; it does not automatically connect your C
    > Search my Canvas Course Materials folder in SharePoint for a lecture PDF from [course name]. Open the file, summarize its contents, and cite the source.
 
 Verify that ChatGPT actually reads the document, not just its filename. Newly uploaded files may take time to become searchable. Plugin availability depends on your ChatGPT account, workspace settings and university policies. Never share your Canvas token with ChatGPT. Connecting SharePoint is optional, and automatic synchronization is not required for this connection.
+
+## Other AI assistants (optional)
+
+The same synchronized files can be used with other assistants that have authorized Microsoft cloud access. No additional CanvasSync installation is needed.
+
+| Assistant | Integration | Validation |
+| --- | --- | --- |
+| ChatGPT | Microsoft SharePoint plugin | Verified on ERAU |
+| Claude | Microsoft 365 connector (OneDrive and SharePoint) | Vendor-documented; not yet tested with CanvasSync |
+| Microsoft 365 Copilot | Copilot in OneDrive / SharePoint | Vendor-documented; not yet tested with CanvasSync |
+| Gemini Enterprise | Microsoft OneDrive and SharePoint connectors | Vendor-documented; not yet tested with CanvasSync |
+
+### Claude
+
+Open Claude → Customize → Connectors → Microsoft 365 → Add. Choose your work or school account and sign in with the same account used for OneDrive. School accounts require Microsoft Entra administrator consent before connecting. Use document search/read permissions; write access is not needed for studying. Ask Claude to find and summarize a known lecture in Canvas Course Materials.
+
+[Official Claude connection guide](https://support.claude.com/en/articles/15183774-connect-to-microsoft-365)
+
+### Microsoft 365 Copilot
+
+Sign in to OneDrive on the web with your school account, open Canvas Course Materials, select a supported document and use Copilot to ask questions or summarize it. A qualifying Microsoft 365 Copilot license is required.
+
+[Official Copilot in OneDrive guide](https://support.microsoft.com/en-us/onedrive/get-started-with-copilot-in-onedrive)
+
+### Gemini Enterprise
+
+Google documents OneDrive and SharePoint connectors for Gemini Enterprise Business edition. Ask your organization's administrator about enabling the relevant connector. This does not establish equivalent support in the ordinary consumer Gemini app.
+
+[Official Gemini Enterprise connector release notes](https://support.google.com/g/answer/16719009?hl=en)
+
+Availability depends on licensing, account permissions and university policy. Only connect authorized accounts and materials; never provide your Canvas token to an AI assistant. Verify actual document retrieval before relying on any integration.
 
 ## Features
 
