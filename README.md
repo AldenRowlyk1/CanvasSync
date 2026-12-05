@@ -47,6 +47,18 @@ To open Windows PowerShell:
 3. Click **Windows PowerShell** (not PowerShell ISE or Command Prompt). A normal window is sufficient; administrator access is not normally required.
 4. Alternatively, press Windows+R, type `powershell`, and press Enter.
 
+**Example: finding your Canvas URL**
+
+Open any course in Canvas and look at the browser address bar. For example, a course URL might be `https://erau.instructure.com/courses/123456` (illustrative course ID).
+
+Enter only the website origin in CanvasSync:
+
+```text
+https://erau.instructure.com
+```
+
+Do not include `/courses/123456`, `/dashboard`, or `/api/v1`. Keep `https://`. For another university, use its own Canvas domain, for example `https://widener.instructure.com`. CanvasSync discovers your accessible courses automatically; you do not need to enter individual course URLs.
+
 Run the following commands individually, pressing Enter after each one (adjust the directory if you chose a different location):
 
 ```powershell
