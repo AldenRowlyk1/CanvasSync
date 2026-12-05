@@ -54,3 +54,7 @@ No paid hosting is required. Cloud storage and ChatGPT connector access depend o
 ## License
 
 MIT (see LICENSE). The license applies to the software, not downloaded course materials.
+
+## Command reference
+
+See the [complete installation and diagnostic command reference](docs/Command-Reference.md) for Windows PowerShell and macOS Terminal commands.
