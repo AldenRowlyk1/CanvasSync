@@ -1,0 +1,9 @@
+token.txt
+config.json
+*.log
+*.tmp
+.env
+.env.*
+Canvas Course Materials/
+ERAUCanvasSync/
+*_backup.ps1
