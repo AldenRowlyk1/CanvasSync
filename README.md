@@ -28,7 +28,7 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -
 Enter your Canvas website (blank for ERAU), your own cloud storage root path and token at the hidden prompt. Do not paste your token into a chat. Setup also runs the initial synchronization.
 
 6. Inspect the Canvas Course Materials folder and wait for OneDrive to upload it.
-7. Enable automatic synchronization:
+7. Optionally enable automatic synchronization:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\InstallSchedule.ps1
@@ -65,3 +65,35 @@ MIT (see LICENSE). The license applies to the software, not downloaded course ma
 ## Command reference
 
 See the [complete installation and diagnostic command reference](docs/Command-Reference.md) for Windows PowerShell and macOS Terminal commands.
+
+## Optional automatic sync and token expiration
+
+Automatic synchronization is entirely optional. You can skip the scheduler installation and run a manual sync whenever you want. Previously downloaded files remain available in OneDrive even when the computer is off or the token expires. New downloads require a valid token and a running computer; cloud uploads require OneDrive connectivity.
+
+ERAU tokens may expire after 30 days; other universities may have different limits. Check the actual expiration date in Canvas and renew before it expires if possible. An expired token can cause HTTP 401 errors. Open Canvas → Account → Settings → Approved Integrations, generate a replacement token with an allowed expiration, and follow the renewal steps below. Do not share the token. No reinstallation or deletion of downloaded files is needed.
+
+### Windows renewal and manual sync
+
+Open PowerShell in your installed script folder (for example C:\CanvasSync). Renew using:
+
+    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -Setup
+
+Enter the same Canvas origin and OneDrive root and the new token at the hidden prompt. For ordinary manual sync, run:
+
+    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1
+
+If automatic sync was already installed, you do not need to reinstall it. Avoid running setup during an active sync.
+
+### macOS renewal and manual sync
+
+Open Terminal in your installed script folder (for example ~/Documents/CanvasSync or ~/Documents/CanvasSync-main/macos). Update the existing CanvasSync generic password in the login Keychain (account is your numeric user ID from id -u) with the new token, then run:
+
+    python3 canvas_sync.py --setup
+
+Enter the same Canvas origin and OneDrive root. If the old credential is rejected or empty, use the updated setup's clipboard recovery option c, following its prompts. For ordinary manual sync, run:
+
+    python3 canvas_sync.py
+
+If automatic sync was already installed, you do not need to reinstall it. Avoid running setup during an active sync.
+
+After confirming the replacement token works, revoke the old token if it is still active. Consider setting a personal reminder a few days before expiration; CanvasSync does not automatically renew tokens.
