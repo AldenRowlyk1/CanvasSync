@@ -1,10 +1,10 @@
 # CanvasSync
 
-Local, read-only Canvas LMS course-material synchronization for Windows. Currently configured for Embry-Riddle Aeronautical University (ERAU).
+Local, read-only Canvas LMS course-material synchronization for Windows. Windows and macOS preview implementations, with configurable Canvas HTTPS origins. ERAU is the Windows default.
 
 Canvas → PowerShell → OneDrive → optional ChatGPT SharePoint connection.
 
-## Quick start
+## Windows quick start
 
 1. Download the repository using **Code → Download ZIP** and extract it to a permanent local folder.
 2. Sign in to ERAU OneDrive and confirm it is syncing.
@@ -18,7 +18,7 @@ Unblock-File .\InstallSchedule.ps1
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -Setup
 ```
 
-Enter your own OneDrive root path and token at the hidden prompt. Do not paste your token into a chat. Setup also runs the initial synchronization.
+Enter your Canvas website (blank for ERAU), your own cloud storage root path and token at the hidden prompt. Do not paste your token into a chat. Setup also runs the initial synchronization.
 
 6. Inspect the Canvas Course Materials folder and wait for OneDrive to upload it.
 7. Enable automatic synchronization:
@@ -29,6 +29,10 @@ Get-ScheduledTaskInfo -TaskName "ERAU Canvas Sync"
 ```
 
 8. Optionally connect your school SharePoint account in ChatGPT Plugins, if permitted. Ask ChatGPT to open and summarize a known lecture PDF to verify actual content access.
+
+## macOS
+
+See [macOS setup](docs/macOS-Setup.md) for the Python and Keychain implementation.
 
 ## Features
 
@@ -41,7 +45,7 @@ Get-ScheduledTaskInfo -TaskName "ERAU Canvas Sync"
 
 ## Status and limitations
 
-The original V3 workflow was verified on one ERAU Windows computer, including retrieval of a lecture through SharePoint. The repository revision adds reliability changes that have not yet been live-tested on Windows. Treat it as a preview. Course coverage is not guaranteed; 403/404 errors can be normal. External links are cataloged, not independently authenticated. HTML conversion is approximate. Cloud indexing can lag. No macOS or other university support yet.
+The original V3 workflow was verified on one ERAU Windows computer, including retrieval of a lecture through SharePoint. The repository revision adds reliability changes that have not yet been live-tested on Windows. Treat it as a preview. Course coverage is not guaranteed; 403/404 errors can be normal. External links are cataloged, not independently authenticated. HTML conversion is approximate. Cloud indexing can lag. Configurable university support and macOS are implemented as previews but have not been verified against live accounts.
 
 See [maintenance and troubleshooting](docs/Windows-Setup.md) and [security](SECURITY.md).
 
