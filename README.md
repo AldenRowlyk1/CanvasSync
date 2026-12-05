@@ -4,6 +4,13 @@ Local, read-only Canvas LMS course-material synchronization for Windows. Windows
 
 Canvas → PowerShell → OneDrive → optional ChatGPT SharePoint connection.
 
+## Start here: installation guides
+
+- [Windows: download files, create C:\\CanvasSync, find OneDrive and configure setup](docs/Windows-Setup.md)
+- [macOS: download files, create a CanvasSync folder, find OneDrive and configure setup](docs/macOS-Setup.md)
+
+The CanvasSync folder holds the scripts locally. The separate Canvas Course Materials folder is created automatically inside your chosen cloud root.
+
 ## Windows quick start
 
 1. Download the repository using **Code → Download ZIP** and extract it to a permanent local folder.
@@ -45,7 +52,7 @@ See [macOS setup](docs/macOS-Setup.md) for the Python and Keychain implementatio
 
 ## Status and limitations
 
-The original V3 workflow was verified on one ERAU Windows computer, including retrieval of a lecture through SharePoint. The repository revision adds reliability changes that have not yet been live-tested on Windows. Treat it as a preview. Course coverage is not guaranteed; 403/404 errors can be normal. External links are cataloged, not independently authenticated. HTML conversion is approximate. Cloud indexing can lag. Configurable university support and macOS are implemented as previews but have not been verified against live accounts.
+The original V3 workflow was verified on one ERAU Windows computer, including retrieval of a lecture through SharePoint. The repository revision adds reliability changes that have not yet been live-tested on Windows. Treat it as a preview. Course coverage is not guaranteed; 403/404 errors can be normal. External links are cataloged, not independently authenticated. HTML conversion is approximate. Cloud indexing can lag. The original macOS implementation completed a Widener sync reporting 630 local files across six courses. Newer recovery and logging changes, cloud uploads and macOS scheduling still need verification.
 
 See [maintenance and troubleshooting](docs/Windows-Setup.md) and [security](SECURITY.md).
 
