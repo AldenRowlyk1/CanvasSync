@@ -1,0 +1,70 @@
+# Command reference
+
+Run commands on your own computer. Never paste an access token into a command, chat, or screenshot.
+
+## macOS installation
+
+Download and extract the GitHub ZIP using Finder. If extracted in Downloads and not already in Documents:
+
+    mv ~/Downloads/CanvasSync-main ~/Documents/
+    cd ~/Documents/CanvasSync-main/macos
+    ls
+    python3 --version
+    ls ~/Library/CloudStorage
+    id -u
+    python3 canvas_sync.py --setup
+
+Python 3.9+ is required. If macOS requests Command Line Tools, install them or install Python from python.org. Enter your actual Canvas HTTPS origin and local cloud folder. Use the setup recovery prompt if Keychain is empty.
+
+## macOS diagnostics
+
+Check the credential metadata without displaying its secret:
+
+    security find-generic-password -s CanvasSync -a "$(id -u)"
+
+Check its byte count without printing the token:
+
+    security find-generic-password -s CanvasSync -a "$(id -u)" -w | wc -c
+
+A result of 1 normally indicates an empty password plus newline. To check clipboard length, run this command FIRST, then copy the actual token when prompted and press Enter without pasting:
+
+    python3 -c 'import subprocess; input("Copy token from Canvas, then press Enter: "); print("Clipboard length:",len(subprocess.check_output(["pbpaste"]).strip()))'
+
+Use the built-in setup recovery option c to validate and store the token. It clears the clipboard after successful storage. The optional recovery method briefly exposes the token to local process arguments; use only on a trusted Mac. Do not use a password generator for Canvas tokens.
+
+## macOS sync and schedule
+
+    cd ~/Documents/CanvasSync-main/macos
+    python3 canvas_sync.py
+    python3 install_schedule.py
+    launchctl print gui/$(id -u)/org.canvassync.agent
+    tail -n 30 "$HOME/Library/Application Support/CanvasSync/sync.log"
+
+To count files, replace the example path with your actual OneDrive root:
+
+    find "$HOME/Library/CloudStorage/OneDrive-WidenerUniversity/Canvas Course Materials" -type f | wc -l
+
+Stop the schedule:
+
+    launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/org.canvassync.agent.plist
+
+For updates, download the new repository ZIP, review the changes, stop the scheduler and wait for any manual sync to finish before replacing scripts. Local Keychain credentials and configuration are separate.
+
+## Windows PowerShell
+
+From the extracted windows directory:
+
+    Unblock-File .\CanvasSync.ps1
+    Unblock-File .\InstallSchedule.ps1
+    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -Setup
+    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1
+    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\InstallSchedule.ps1
+    Get-ScheduledTaskInfo -TaskName "ERAU Canvas Sync"
+    Disable-ScheduledTask -TaskName "ERAU Canvas Sync"
+    Enable-ScheduledTask -TaskName "ERAU Canvas Sync"
+    Start-ScheduledTask -TaskName "ERAU Canvas Sync"
+    Get-Content "$env:LOCALAPPDATA\ERAUCanvasSync\sync.log" -Tail 30
+
+Repeat setup to renew credentials. Do not publish logs, configuration or course files. HTTP 401 indicates rejected authentication; 403/404 can reflect endpoint restrictions. Do not attempt to bypass university permissions.
+
+See the platform setup guides for prerequisites and uninstall instructions. These commands are a reference, not a script to run all at once.
