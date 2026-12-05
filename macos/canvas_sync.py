@@ -78,12 +78,55 @@ def setup():
         raise ValueError("Cloud folder not found")
     print("Open Keychain Access and create a password item named CanvasSync, account " + ACCOUNT + ", with your Canvas token as password. Update that item when renewing.")
     input("Press Enter once the Keychain item is ready: ")
-    token = credential()
-    list(api(base,token,"/api/v1/users/self"))
+    try:
+        token = credential()
+    except subprocess.CalledProcessError:
+        token = ""
+    while True:
+        if token:
+            try:
+                list(api(base,token,"/api/v1/users/self"))
+                print("Canvas authentication successful",flush=True)
+                break
+            except HTTPError as exc:
+                if exc.code != 401:
+                    raise
+                print("Canvas rejected the token (401). Check its expiration and university account.")
+        else:
+            print("No token was retrieved from Keychain.")
+        choice = input("Retry Keychain (r), read clipboard (c), or quit (q): ").strip().lower()
+        if choice == "q":
+            raise SystemExit("Setup cancelled")
+        if choice == "r":
+            try:
+                token = credential()
+            except subprocess.CalledProcessError:
+                token = ""
+        elif choice == "c":
+            input("Copy the actual Canvas token in your browser, then return and press Enter without pasting: ")
+            token = subprocess.check_output(["pbpaste"],text=True).strip()
+            if not token:
+                continue
+            try:
+                list(api(base,token,"/api/v1/users/self"))
+            except HTTPError as exc:
+                if exc.code != 401:
+                    raise
+                print("Clipboard token rejected (401).")
+                token = ""
+                continue
+            print("Clipboard token validated. Saving to local Keychain; token briefly appears in local process arguments.")
+            subprocess.run(["security","add-generic-password","-U","-a",ACCOUNT,"-s",SERVICE,"-w",token],check=True)
+            if credential() != token:
+                raise SystemExit("Keychain verification failed. Check for duplicate entries.")
+            subprocess.run(["pbcopy"],input="",text=True,check=True)
+            print("Credential saved and clipboard cleared.")
+        else:
+            token = ""
     (STATE/"config.json").write_text(json.dumps({"base":base,"root":str(root/"Canvas Course Materials")}))
     
 def credential():
-    return subprocess.check_output(["security","find-generic-password","-s",SERVICE,"-a",ACCOUNT,"-w"], text=True).rstrip("\n")
+    return subprocess.check_output(["security","find-generic-password","-s",SERVICE,"-a",ACCOUNT,"-w"], text=True).strip()
 
 def sync():
     cfg = json.loads((STATE/"config.json").read_text())
@@ -185,4 +228,9 @@ def main():
         sync()
 
 if __name__=="__main__":
-    main()
+    try:
+        main()
+    except HTTPError as exc:
+        raise SystemExit("Canvas HTTP error " + str(exc.code) + ". Check permissions, token expiration and website.") from None
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        raise SystemExit("Setup or sync failed: " + type(exc).__name__ + ". Check local configuration and Keychain.") from None
