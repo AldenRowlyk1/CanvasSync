@@ -32,18 +32,6 @@ To open Windows PowerShell:
 3. Click **Windows PowerShell** (not PowerShell ISE or Command Prompt). A normal window is sufficient; administrator access is not normally required.
 4. Alternatively, press Windows+R, type `powershell`, and press Enter.
 
-**Example: finding your Canvas URL**
-
-Open any course in Canvas and look at the browser address bar. For example, a course URL might be `https://yourschool.instructure.com/courses/123456` (illustrative course ID).
-
-Enter only the website origin in CanvasSync:
-
-```text
-https://yourschool.instructure.com
-```
-
-Do not include `/courses/123456`, `/dashboard`, or `/api/v1`. Keep `https://`. Replace `yourschool` with your actual university's Canvas domain. This is a placeholder, not a working school URL. Some universities use custom domains; copy the actual origin from your browser. CanvasSync discovers your accessible courses automatically; you do not need to enter individual course URLs.
-
 Run the following commands individually, pressing Enter after each one (adjust the directory if you chose a different location):
 
 ```powershell
@@ -65,6 +53,20 @@ Unblock-File .\InstallSchedule.ps1
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -Setup
 ```
+
+Once the setup command runs, follow the prompts in Terminal or PowerShell. When asked for the Canvas website, use the following example.
+
+**Example: finding your Canvas URL**
+
+Open any course in Canvas and look at the browser address bar. For example, a course URL might be `https://yourschool.instructure.com/courses/123456` (illustrative course ID).
+
+Enter only the website origin in CanvasSync:
+
+```text
+https://yourschool.instructure.com
+```
+
+Do not include `/courses/123456`, `/dashboard`, or `/api/v1`. Keep `https://`. Replace `yourschool` with your actual university's Canvas domain. This is a placeholder, not a working school URL. Some universities use custom domains; copy the actual origin from your browser. CanvasSync discovers your accessible courses automatically; you do not need to enter individual course URLs.
 
 Review scripts before unblocking. Enter your Canvas origin (blank for ERAU), your actual OneDrive root and the token at the hidden prompt. Copy the token after the prompt appears so copying commands does not overwrite it. Setup starts the initial sync. Wait for the prompt to return, inspect Canvas Course Materials in OneDrive and verify files appear in OneDrive on the web.
 
