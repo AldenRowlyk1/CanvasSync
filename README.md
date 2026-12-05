@@ -64,6 +64,22 @@ The task name is retained for compatibility even at other universities. Optional
 
 See [macOS setup](docs/macOS-Setup.md) for the Python and Keychain implementation.
 
+## Connect CanvasSync to ChatGPT (optional)
+
+CanvasSync downloads files to OneDrive; it does not automatically connect your ChatGPT account. After the initial sync, verify that Canvas Course Materials appears in OneDrive on the web.
+
+1. Sign in to ChatGPT at https://chatgpt.com.
+2. Open your profile menu → Settings → Plugins (also called Apps or Connectors in some interfaces). You may also find the plugin directory in the sidebar.
+3. Search for **Microsoft SharePoint** and select it.
+4. Click Connect and sign in with the same university Microsoft account used in OneDrive.
+5. Review the requested permissions and authorize access if your university permits it. If administrator approval is required, contact university IT.
+6. Start a chat and select Microsoft SharePoint from the available plugins/tools if needed.
+7. Test the connection with a prompt such as:
+
+   > Search my Canvas Course Materials folder in SharePoint for a lecture PDF from [course name]. Open the file, summarize its contents, and cite the source.
+
+Verify that ChatGPT actually reads the document, not just its filename. Newly uploaded files may take time to become searchable. Plugin availability depends on your ChatGPT account, workspace settings and university policies. Never share your Canvas token with ChatGPT. Connecting SharePoint is optional, and automatic synchronization is not required for this connection.
+
 ## Features
 
 - Active course discovery and paginated API requests.
