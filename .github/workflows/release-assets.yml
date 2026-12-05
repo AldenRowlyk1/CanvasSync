@@ -1,0 +1,42 @@
+name: Release packages
+on:
+  push:
+    paths:
+      - '.github/workflows/release-assets.yml'
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || 'v1.0.0' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || 'v1.0.0' }}
+      - name: Package tagged source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for platform in Windows macOS; do
+            case "$platform" in
+              Windows) folder=windows; guide=Windows-Setup.md ;;
+              macOS) folder=macos; guide=macOS-Setup.md ;;
+            esac
+            name="CanvasSync-$platform-$TAG"
+            mkdir -p "dist/$name"
+            cp "$folder/"* "dist/$name/"
+            cp LICENSE "dist/$name/"
+            cp "docs/$guide" "dist/$name/INSTALL.md"
+            cp SECURITY.md "dist/$name/"
+            printf '%s\n' "# CanvasSync $platform $TAG" "" "Extract this ZIP, then copy the scripts directly from the extracted folder into the permanent CanvasSync folder described in INSTALL.md. You already have the required platform files; skip the guide's repository ZIP download and platform subfolder steps." "" "Full instructions: https://github.com/AldenRowlyk1/CanvasSync#readme" > "dist/$name/README.md"
+            (cd dist && zip -r "$name.zip" "$name")
+            unzip -t "dist/$name.zip"
+          done
+      - name: Upload packages to existing release
+        run: gh release upload "$TAG" dist/*.zip --repo "$GITHUB_REPOSITORY"
