@@ -9,12 +9,18 @@ New-Item -ItemType Directory -Force $state | Out-Null
 $lock=[IO.File]::Open((Join-Path $state 'sync.lock'),'OpenOrCreate','ReadWrite','None')
 try {
 if($Setup){
- $root=(Read-Host 'ERAU OneDrive full path').Trim('"')
+ $school=(Read-Host 'Canvas HTTPS origin (blank for ERAU)').Trim().TrimEnd('/')
+ if(!$school){$school=$base}
+ $origin=[uri]$school
+ if(!$origin.IsAbsoluteUri -or $origin.Scheme -ne 'https' -or $origin.Port -ne 443 -or $origin.UserInfo -or $origin.AbsolutePath -ne '/' -or $origin.Query -or $origin.Fragment){throw 'Enter an HTTPS Canvas origin only'}
+ $root=(Read-Host 'Cloud storage root full path').Trim('"')
  if(!(Test-Path -LiteralPath $root -PathType Container)){throw 'Folder not found'}
  Read-Host 'Canvas token (hidden)' -AsSecureString | ConvertFrom-SecureString | Set-Content $secret
- @{root=(Join-Path $root 'Canvas Course Materials');configured=(Get-Date).ToString('o')} | ConvertTo-Json | Set-Content $config
+ @{root=(Join-Path $root 'Canvas Course Materials');base=$school;configured=(Get-Date).ToString('o')} | ConvertTo-Json | Set-Content $config
 }
 $c=Get-Content $config -Raw | ConvertFrom-Json
+if($c.base){$base=$c.base}
+$canvasHost=([uri]$base).Host
 $cred=New-Object System.Management.Automation.PSCredential('Canvas',(Get-Content $secret | ConvertTo-SecureString))
 $headers=@{Authorization=('Bearer '+$cred.GetNetworkCredential().Password)}
 $log=Join-Path $state 'sync.log'
@@ -23,7 +29,7 @@ function Api([string]$url){
  if($url.StartsWith('/')){$url=$base+$url}
  while($url){
   $u=[uri]$url
-  if($u.Scheme -ne 'https' -or $u.Host -ne 'erau.instructure.com' -or $u.Port -ne 443 -or !$u.AbsolutePath.StartsWith('/api/v1/')){throw 'Unexpected API URL'}
+  if($u.Scheme -ne 'https' -or $u.Host -ne $canvasHost -or $u.Port -ne 443 -or !$u.AbsolutePath.StartsWith('/api/v1/')){throw 'Unexpected API URL'}
   for($attempt=0;$attempt -lt 4;$attempt++){
    try{$r=Invoke-WebRequest -UseBasicParsing -Uri $u -Headers $headers -MaximumRedirection 0 -TimeoutSec 120;break}
    catch{$status=0;if($_.Exception.Response){$status=[int]$_.Exception.Response.StatusCode};if($attempt -eq 3 -or ($status -ne 0 -and $status -ne 429 -and $status -lt 500)){throw};Start-Sleep -Seconds ([math]::Pow(2,$attempt)*5)}
@@ -34,7 +40,7 @@ function Api([string]$url){
  }
 }
 function TryApi($url,$label){try{Api $url}catch{Log "$label failed: $($_.Exception.GetType().Name)"}}
-function Safe($s){$s=([string]$s -replace '[<>:"/\\|?*\x00-\x1f]','_').Trim(' ','.');if(!$s){$s='Unnamed'};if($s.Length -gt 100){$s=$s.Substring(0,100)};$s}
+function Safe($s){$s=([string]$s -replace '[<>:"/\\|?*\x00-\x1f]','_').Trim(' ','.');if(!$s){$s='Unnamed'};$s}
 function Folder($p){[IO.Directory]::CreateDirectory($p) | Out-Null}
 function ShortPath($path){
  $parent=[IO.Path]::GetDirectoryName($path);$leaf=[IO.Path]::GetFileName($path)
@@ -73,14 +79,14 @@ function SaveContent($folder,$id,$title,$html,$link){
  $safeLinks=@($links | ForEach-Object { ($_ -split '[?#]')[0] } | Where-Object {$_ -match '^https?://|^/'} | Select-Object -Unique)
  $nl=[Environment]::NewLine
  SaveText (Join-Path $folder ("${id}_"+(Safe $title)+'.txt')) (@($title,($link -split '[?#]')[0],'',(Plain $html),'','Links:',($safeLinks -join $nl)) -join $nl)
- foreach($m in [regex]::Matches($decoded,'(?i)(?:https://erau\.instructure\.com)?/(?:api/v1/)?courses/(\d+)/files/(\d+)')){if($m.Groups[1].Value -eq [string]$cid){FileId $m.Groups[2].Value}}
+ foreach($m in [regex]::Matches($decoded,'(?i)/(?:api/v1/)?courses/(\d+)/files/(\d+)')){if($m.Groups[1].Value -eq [string]$cid){FileId $m.Groups[2].Value}}
 }
 Folder $c.root
 $courses=@(Api '/api/v1/courses?enrollment_state=active&per_page=100')
 foreach($course in $courses){
  if(!$course.name){continue};$cid=$course.id;$seen=@{}
  try {
- $dir=Join-Path $c.root ((Safe $course.name)+' ['+$cid+']');Folder $dir
+ $dir=Join-Path $c.root ((Safe ([string]$course.name).Substring(0,[Math]::Min(65,([string]$course.name).Length)))+' ['+$cid+']');Folder $dir
  $attachments=Join-Path $dir 'Attachments';$assign=Join-Path $dir 'Assignments';$pages=Join-Path $dir 'Pages';$mods=Join-Path $dir 'Modules';$ann=Join-Path $dir 'Announcements'
  foreach($p in @($attachments,$assign,$pages,$mods,$ann)){Folder $p}
  Log "COURSE $cid $($course.name)"
