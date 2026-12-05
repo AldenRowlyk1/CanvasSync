@@ -36,9 +36,21 @@ Run the following commands individually, pressing Enter after each one (adjust t
 
 ```powershell
 cd C:\CanvasSync
+```
+
+```powershell
 Get-ChildItem
+```
+
+```powershell
 Unblock-File .\CanvasSync.ps1
+```
+
+```powershell
 Unblock-File .\InstallSchedule.ps1
+```
+
+```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -Setup
 ```
 
@@ -48,6 +60,9 @@ Review scripts before unblocking. Enter your Canvas origin (blank for ERAU), you
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\InstallSchedule.ps1
+```
+
+```powershell
 Get-ScheduledTaskInfo -TaskName "ERAU Canvas Sync"
 ```
 
@@ -62,10 +77,21 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1
 Repeat the setup command with your own OneDrive root and new token. Revoke the old token. Use the actual Canvas expiration date; the script's 25-day warning is only a heuristic.
 
 ## Scheduler
+
+Choose only the command for the action you want; do not run all of these in sequence.
 ```powershell
 Get-ScheduledTaskInfo -TaskName "ERAU Canvas Sync"
+```
+
+```powershell
 Disable-ScheduledTask -TaskName "ERAU Canvas Sync"
+```
+
+```powershell
 Enable-ScheduledTask -TaskName "ERAU Canvas Sync"
+```
+
+```powershell
 Start-ScheduledTask -TaskName "ERAU Canvas Sync"
 ```
 Verify the triggers and missed-run setting in Task Scheduler. The computer and cloud client must be available for new uploads. Existing cloud files can be accessed while the PC is off.
@@ -95,11 +121,15 @@ ERAU tokens may expire after 30 days; other universities may have different limi
 
 Open PowerShell in your installed script folder (for example C:\CanvasSync). Renew using:
 
-    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -Setup
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -Setup
+```
 
 Enter the same Canvas origin and OneDrive root and the new token at the hidden prompt. For ordinary manual sync, run:
 
-    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1
+```
 
 If automatic sync was already installed, you do not need to reinstall it. Avoid running setup during an active sync.
 
