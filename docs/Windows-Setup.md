@@ -25,7 +25,14 @@ If school policy permits, sign in to Canvas, open Account → Settings → Appro
 
 ## 4. Run setup
 
-Open Windows PowerShell and run these commands individually (adjust the directory if you chose a different location):
+To open Windows PowerShell:
+
+1. Click the Windows Start button or press the Windows key.
+2. Type **Windows PowerShell** into the search box.
+3. Click **Windows PowerShell** (not PowerShell ISE or Command Prompt). A normal window is sufficient; administrator access is not normally required.
+4. Alternatively, press Windows+R, type `powershell`, and press Enter.
+
+Run the following commands individually, pressing Enter after each one (adjust the directory if you chose a different location):
 
 ```powershell
 cd C:\CanvasSync
