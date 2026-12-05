@@ -15,7 +15,13 @@ if($Setup){
  if(!$origin.IsAbsoluteUri -or $origin.Scheme -ne 'https' -or $origin.Port -ne 443 -or $origin.UserInfo -or $origin.AbsolutePath -ne '/' -or $origin.Query -or $origin.Fragment){throw 'Enter an HTTPS Canvas origin only'}
  $root=(Read-Host 'Cloud storage root full path').Trim('"')
  if(!(Test-Path -LiteralPath $root -PathType Container)){throw 'Folder not found'}
- Read-Host 'Canvas token (hidden)' -AsSecureString | ConvertFrom-SecureString | Set-Content $secret
+ $newToken=Read-Host 'Canvas token (hidden)' -AsSecureString
+ if($newToken.Length -eq 0){throw 'No token entered. Run setup again and copy the actual Canvas token after the prompt appears.'}
+ $newCred=New-Object System.Management.Automation.PSCredential('Canvas',$newToken)
+ try {Invoke-WebRequest -UseBasicParsing -Uri ($school+'/api/v1/users/self') -Headers @{Authorization=('Bearer '+$newCred.GetNetworkCredential().Password)} -MaximumRedirection 0 -TimeoutSec 60 | Out-Null}
+ catch {throw 'Canvas authentication check failed. Verify the website, token expiration, and university permissions.'}
+ $newToken | ConvertFrom-SecureString | Set-Content $secret
+ Write-Host 'Canvas authentication successful'
  @{root=(Join-Path $root 'Canvas Course Materials');base=$school;configured=(Get-Date).ToString('o')} | ConvertTo-Json | Set-Content $config
 }
 $c=Get-Content $config -Raw | ConvertFrom-Json
