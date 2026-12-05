@@ -10,7 +10,9 @@ Create a permanent **CanvasSync** folder in Documents (Finder → Documents → 
 
 Open Terminal (Command+Space, search Terminal) and run:
 
-    python3 --version
+```bash
+python3 --version
+```
 
 Python 3.9+ is required. If prompted to install Apple Command Line Tools, install them and wait, or install Python from python.org. Install the OneDrive desktop app and sign in to your university account. Accept its default folder location.
 
@@ -18,11 +20,15 @@ Python 3.9+ is required. If prompted to install Apple Command Line Tools, instal
 
 In Terminal run:
 
-    ls ~/Library/CloudStorage
+```bash
+ls ~/Library/CloudStorage
+```
 
 Find the school OneDrive folder name. For example, if it is OneDrive-WidenerUniversity, run:
 
-    echo "$HOME/Library/CloudStorage/OneDrive-WidenerUniversity"
+```bash
+echo "$HOME/Library/CloudStorage/OneDrive-WidenerUniversity"
+```
 
 Use your actual folder name, not the example. You can also open Finder, press Command+Shift+G, enter ~/Library/CloudStorage, and locate the school folder. Drag that folder into an empty Terminal command line to see its path (do not execute it). Use the existing local OneDrive root, not a web URL. CanvasSync creates Canvas Course Materials automatically.
 
@@ -32,9 +38,17 @@ If permitted, open Canvas → Account → Settings → Approved Integrations →
 
 Run these commands individually:
 
-    cd ~/Documents/CanvasSync
-    ls
-    python3 canvas_sync.py --setup
+```bash
+cd ~/Documents/CanvasSync
+```
+
+```bash
+ls
+```
+
+```bash
+python3 canvas_sync.py --setup
+```
 
 If you moved the entire extracted repository instead, use cd ~/Documents/CanvasSync-main/macos. Verify both Python files appear in ls.
 
@@ -42,11 +56,15 @@ Enter your Canvas HTTPS origin and the existing local cloud root. Follow the pro
 
 After verifying downloaded files, optionally install automatic synchronization. Skip this command if you prefer manual sync:
 
-    python3 install_schedule.py
+```bash
+python3 install_schedule.py
+```
 
 This installs a user LaunchAgent with login and six-hour triggers. To stop it:
 
-    launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/org.canvassync.agent.plist
+```bash
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/org.canvassync.agent.plist
+```
 
 Delete that plist to uninstall the schedule. Revoke the token in Canvas and delete the Keychain item to remove credentials. Renew by updating the Keychain item and rerunning setup. Logs and configuration are in ~/Library/Application Support/CanvasSync. Do not share them.
 
@@ -57,7 +75,9 @@ If setup cannot retrieve a nonempty Keychain password or Canvas returns 401, cho
 
 To check whether a credential is empty without revealing it:
 
-    security find-generic-password -s CanvasSync -a "$(id -u)" -w | wc -c
+```bash
+security find-generic-password -s CanvasSync -a "$(id -u)" -w | wc -c
+```
 
 A result of 1 indicates an empty value plus newline. Never share tokens or screenshots showing them. A 401 means authentication failed; a 403 means access was forbidden. Endpoint-specific errors during synchronization need not stop other downloads.
 
@@ -73,11 +93,15 @@ ERAU tokens may expire after 30 days; other universities may have different limi
 
 Open Terminal in your installed script folder (for example ~/Documents/CanvasSync or ~/Documents/CanvasSync-main/macos). Update the existing CanvasSync generic password in the login Keychain (account is your numeric user ID from id -u) with the new token, then run:
 
-    python3 canvas_sync.py --setup
+```bash
+python3 canvas_sync.py --setup
+```
 
 Enter the same Canvas origin and OneDrive root. If the old credential is rejected or empty, use the updated setup's clipboard recovery option c, following its prompts. For ordinary manual sync, run:
 
-    python3 canvas_sync.py
+```bash
+python3 canvas_sync.py
+```
 
 If automatic sync was already installed, you do not need to reinstall it. Avoid running setup during an active sync.
 
