@@ -36,6 +36,18 @@ Use your actual folder name, not the example. You can also open Finder, press Co
 
 If permitted, open Canvas → Account → Settings → Approved Integrations → New Access Token. Purpose: CanvasSync – Personal course material synchronization. Choose an allowed expiration and wait for approval if required. Note your actual HTTPS Canvas origin without extra page paths.
 
+**Example: finding your Canvas URL**
+
+Open any course in Canvas and look at the browser address bar. For example, a course URL might be `https://erau.instructure.com/courses/123456` (illustrative course ID).
+
+Enter only the website origin in CanvasSync:
+
+```text
+https://erau.instructure.com
+```
+
+Do not include `/courses/123456`, `/dashboard`, or `/api/v1`. Keep `https://`. For another university, use its own Canvas domain, for example `https://widener.instructure.com`. CanvasSync discovers your accessible courses automatically; you do not need to enter individual course URLs.
+
 Run these commands individually:
 
 ```bash
