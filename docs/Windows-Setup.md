@@ -37,7 +37,7 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -
 
 Review scripts before unblocking. Enter your Canvas origin (blank for ERAU), your actual OneDrive root and the token at the hidden prompt. Copy the token after the prompt appears so copying commands does not overwrite it. Setup starts the initial sync. Wait for the prompt to return, inspect Canvas Course Materials in OneDrive and verify files appear in OneDrive on the web.
 
-## 5. Enable automatic synchronization
+## 5. Optional: enable automatic synchronization
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\InstallSchedule.ps1
@@ -77,3 +77,23 @@ Stop any running sync, then unregister the task:
 Unregister-ScheduledTask -TaskName "ERAU Canvas Sync" -Confirm:$false
 ```
 Revoke the Canvas token and remove the local ERAUCanvasSync state folder under LOCALAPPDATA. Delete the extracted scripts if desired. Downloaded materials remain separate; manage them according to university policy.
+
+## Optional automatic sync and token expiration
+
+Automatic synchronization is entirely optional. You can skip the scheduler installation and run a manual sync whenever you want. Previously downloaded files remain available in OneDrive even when the computer is off or the token expires. New downloads require a valid token and a running computer; cloud uploads require OneDrive connectivity.
+
+ERAU tokens may expire after 30 days; other universities may have different limits. Check the actual expiration date in Canvas and renew before it expires if possible. An expired token can cause HTTP 401 errors. Open Canvas → Account → Settings → Approved Integrations, generate a replacement token with an allowed expiration, and follow the renewal steps below. Do not share the token. No reinstallation or deletion of downloaded files is needed.
+
+### Windows renewal and manual sync
+
+Open PowerShell in your installed script folder (for example C:\CanvasSync). Renew using:
+
+    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -Setup
+
+Enter the same Canvas origin and OneDrive root and the new token at the hidden prompt. For ordinary manual sync, run:
+
+    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1
+
+If automatic sync was already installed, you do not need to reinstall it. Avoid running setup during an active sync.
+
+After confirming the replacement token works, revoke the old token if it is still active. Consider setting a personal reminder a few days before expiration; CanvasSync does not automatically renew tokens.
