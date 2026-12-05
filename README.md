@@ -51,9 +51,21 @@ Run the following commands individually, pressing Enter after each one (adjust t
 
 ```powershell
 cd C:\CanvasSync
+```
+
+```powershell
 Get-ChildItem
+```
+
+```powershell
 Unblock-File .\CanvasSync.ps1
+```
+
+```powershell
 Unblock-File .\InstallSchedule.ps1
+```
+
+```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -Setup
 ```
 
@@ -63,6 +75,9 @@ Review scripts before unblocking. Enter your Canvas origin (blank for ERAU), you
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\InstallSchedule.ps1
+```
+
+```powershell
 Get-ScheduledTaskInfo -TaskName "ERAU Canvas Sync"
 ```
 
@@ -155,11 +170,15 @@ ERAU tokens may expire after 30 days; other universities may have different limi
 
 Open PowerShell in your installed script folder (for example C:\CanvasSync). Renew using:
 
-    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -Setup
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1 -Setup
+```
 
 Enter the same Canvas origin and OneDrive root and the new token at the hidden prompt. For ordinary manual sync, run:
 
-    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\CanvasSync.ps1
+```
 
 If automatic sync was already installed, you do not need to reinstall it. Avoid running setup during an active sync.
 
@@ -167,11 +186,15 @@ If automatic sync was already installed, you do not need to reinstall it. Avoid 
 
 Open Terminal in your installed script folder (for example ~/Documents/CanvasSync or ~/Documents/CanvasSync-main/macos). Update the existing CanvasSync generic password in the login Keychain (account is your numeric user ID from id -u) with the new token, then run:
 
-    python3 canvas_sync.py --setup
+```bash
+python3 canvas_sync.py --setup
+```
 
 Enter the same Canvas origin and OneDrive root. If the old credential is rejected or empty, use the updated setup's clipboard recovery option c, following its prompts. For ordinary manual sync, run:
 
-    python3 canvas_sync.py
+```bash
+python3 canvas_sync.py
+```
 
 If automatic sync was already installed, you do not need to reinstall it. Avoid running setup during an active sync.
 
