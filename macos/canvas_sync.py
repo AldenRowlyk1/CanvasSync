@@ -94,9 +94,10 @@ def sync():
         try:
             yield from api(base,token,path)
         except (HTTPError,URLError,ValueError) as exc:
-            print("Endpoint unavailable:",type(exc).__name__)
+            print("Endpoint unavailable:",path, getattr(exc,"code",type(exc).__name__),flush=True)
     for course in api(base,token,"/api/v1/courses?enrollment_state=active&per_page=100"):
         cid = int(course["id"])
+        print("COURSE",cid,course.get("name","Course"),flush=True)
         folder = root / safe(str(cid)+"_"+course.get("name","Course"))
         folder.mkdir(exist_ok=True)
         seen = set()
@@ -124,8 +125,9 @@ def sync():
                 temp.replace(dest)
                 stamp.write_text(version)
                 seen.add(fid)
+                print("Downloaded",fid,dest.name,flush=True)
             except (OSError,ValueError) as exc:
-                print("Attachment failed:",fid,type(exc).__name__)
+                print("Attachment failed:",fid,getattr(exc,"code",type(exc).__name__),flush=True)
             finally:
                 if temp:
                     temp.unlink(missing_ok=True)
@@ -168,7 +170,8 @@ def sync():
             save("Syllabus","syllabus","Syllabus",c.get("syllabus_body"))
         for a in optional(f"/api/v1/announcements?context_codes[]=course_{cid}&per_page=100"):
             save("Announcements",a["id"],a["title"],a.get("message"))
-        print("Course",cid,"local files:",sum(p.is_file() for p in folder.rglob("*")))
+        print("Course",cid,"local files:",sum(p.is_file() for p in folder.rglob("*")),flush=True)
+    print("Sync pass finished",flush=True)
 
 def main():
     parser=argparse.ArgumentParser()
