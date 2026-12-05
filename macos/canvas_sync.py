@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -159,13 +160,13 @@ def sync():
                 return
             temp = None
             try:
-                with request(f["url"]) as response, tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as out:
+                with request(f["url"]) as response, tempfile.NamedTemporaryFile(dir=STATE,delete=False) as out:
                     temp = Path(out.name)
                     while chunk := response.read(1024*1024):
                         out.write(chunk)
                 if f.get("size") is not None and temp.stat().st_size != int(f["size"]):
                     raise ValueError("Size mismatch")
-                temp.replace(dest)
+                shutil.move(str(temp),str(dest))
                 stamp.write_text(version)
                 seen.add(fid)
                 print("Downloaded",fid,dest.name,flush=True)
