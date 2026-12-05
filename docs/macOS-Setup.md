@@ -38,15 +38,15 @@ If permitted, open Canvas → Account → Settings → Approved Integrations →
 
 **Example: finding your Canvas URL**
 
-Open any course in Canvas and look at the browser address bar. For example, a course URL might be `https://erau.instructure.com/courses/123456` (illustrative course ID).
+Open any course in Canvas and look at the browser address bar. For example, a course URL might be `https://yourschool.instructure.com/courses/123456` (illustrative course ID).
 
 Enter only the website origin in CanvasSync:
 
 ```text
-https://erau.instructure.com
+https://yourschool.instructure.com
 ```
 
-Do not include `/courses/123456`, `/dashboard`, or `/api/v1`. Keep `https://`. For another university, use its own Canvas domain, for example `https://widener.instructure.com`. CanvasSync discovers your accessible courses automatically; you do not need to enter individual course URLs.
+Do not include `/courses/123456`, `/dashboard`, or `/api/v1`. Keep `https://`. Replace `yourschool` with your actual university's Canvas domain. This is a placeholder, not a working school URL. Some universities use custom domains; copy the actual origin from your browser. CanvasSync discovers your accessible courses automatically; you do not need to enter individual course URLs.
 
 Run these commands individually:
 
